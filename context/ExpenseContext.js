@@ -99,7 +99,7 @@ export const ExpenseProvider = ({ children }) => {
         author: data.author,
       });
     } catch (err) {
-      setTipError(err.message || 'Unable to load daily financial tip.');
+      setTipError('Unable to load daily financial tip. Please check your internet connection.');
     } finally {
       setIsLoadingTip(false);
     }
