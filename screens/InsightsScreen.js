@@ -1,12 +1,12 @@
 // screens/InsightsScreen.js
-// Nagpapakita ng budget summary at kumukuha ng daily budgeting tips mula sa ExpenseContext.
+// Nagpapakita ng budget summary at kumukuha ng tipid tips mula sa ExpenseContext.
 import React from 'react';
 import { View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
 import styles from '../styles/globalStyles';
 import { useExpenses } from '../context/ExpenseContext';
 
 const InsightsScreen = () => {
-  // Kumukuha ng totals, budget, at REST API tip state/function mula sa ExpenseContext
+  // Kumukuha ng totals, budget, at tipid tip state/function mula sa ExpenseContext
   const {
     grandTotal,
     overallBudget,
@@ -35,7 +35,7 @@ const InsightsScreen = () => {
         )}
       </View>
 
-      {/* REST API Tip Card na may Loading, Error, at Data states */}
+      {/* Tipid Tip Card na may Loading, Error, at Data states */}
       <View style={styles.feedbackBox}>
         <Text style={styles.modalTitle}>Daily Budgeting Wisdom</Text>
 
@@ -49,7 +49,7 @@ const InsightsScreen = () => {
         ) : financialTip ? (
           <View style={{ marginVertical: 6 }}>
             <Text style={{ fontSize: 14, fontStyle: 'italic', color: '#333' }}>
-              "{financialTip.quote}"
+              "{financialTip.tip}"
             </Text>
             <Text
               style={{

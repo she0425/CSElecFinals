@@ -15,6 +15,9 @@ const STORAGE_KEYS = {
   OVERALL_BUDGET: '@expense_tracker_overall_budget_v1',
 };
 
+const TIPID_TIPS_URL =
+  'https://raw.githubusercontent.com/she0425/tipidTips/refs/heads/main/tipid_tips_clean.json';
+
 export const ExpenseProvider = ({ children }) => {
   const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
   const [expenses, setExpenses] = useState([]);
@@ -84,19 +87,25 @@ export const ExpenseProvider = ({ children }) => {
     ).catch((err) => console.log('Error saving overall budget:', err));
   }, [overallBudget, isStorageLoaded]);
 
+  // Kumukuha ng random na tipid tip mula sa online JSON array sa GitHub
   const fetchFinancialTip = async () => {
     setIsLoadingTip(true);
     setTipError(null);
 
     try {
-      const response = await fetch('https://dummyjson.com/quotes/random');
+      const response = await fetch(TIPID_TIPS_URL);
       if (!response.ok) {
         throw new Error('Failed to fetch daily budget tip.');
       }
-      const data = await response.json();
+      const tipsList = await response.json();
+      if (!Array.isArray(tipsList) || tipsList.length === 0) {
+        throw new Error('No tipid tips found in JSON.');
+      }
+      const randomTip = tipsList[Math.floor(Math.random() * tipsList.length)];
       setFinancialTip({
-        quote: data.quote,
-        author: data.author,
+        id: randomTip.id,
+        tip: randomTip.tip,
+        author: randomTip.author,
       });
     } catch (err) {
       setTipError('Unable to load daily financial tip. Please check your internet connection.');
