@@ -4,6 +4,7 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Ionicons } from '@react-native-vector-icons/ionicons';
 
 // Kinukuha ang shared state at functions mula sa ExpenseContext
 import { ExpenseProvider, useExpenses } from './context/ExpenseContext';
@@ -26,10 +27,23 @@ function MainTabs() {
   return (
     <Tab.Navigator
       initialRouteName="HomeTab"
-      screenOptions={{
+      screenOptions={({ route }) => ({
         tabBarActiveTintColor: '#4A90E2',
         tabBarInactiveTintColor: '#888',
-      }}
+        tabBarIcon: ({ focused, color, size }) => {
+          let iconName;
+
+          if (route.name === 'HomeTab') {
+            iconName = focused ? 'wallet' : 'wallet-outline';
+          } else if (route.name === 'DeletedTab') {
+            iconName = focused ? 'trash' : 'trash-outline';
+          } else if (route.name === 'InsightsTab') {
+            iconName = focused ? 'bulb' : 'bulb-outline';
+          }
+
+          return <Ionicons name={iconName} size={size} color={color} />;
+        },
+      })}
     >
       <Tab.Screen
         name="HomeTab"
